@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DEPPART - Survive in the Depths of Darkness!</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0000 0%, #1a0000 50%, #0a0000 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Mobile-first responsive breakpoints */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 13px;
+            }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(220, 20, 60, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+            animation: backgroundPulse 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes backgroundPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)),
+                url('top.jpg') center/contain no-repeat;
+            background-size: contain;
+            background-position: center;
+            border-bottom: 2px solid #8B0000;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.4) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(139, 0, 0, 0.8),
+                0 0 30px rgba(220, 20, 60, 0.6);
+            letter-spacing: 8px;
+            animation: logoFloat 3s ease-in-out infinite, neonPulse 2s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -10px, 0); }
+        }
+
+        @keyframes neonPulse {
+            0% {
+                text-shadow: 
+                    0 0 10px rgba(255, 255, 255, 0.8),
+                    0 0 20px rgba(139, 0, 0, 0.8),
+                    0 0 30px rgba(220, 20, 60, 0.6);
+            }
+            100% {
+                text-shadow: 
+                    0 0 15px rgba(255, 255, 255, 1),
+                    0 0 25px rgba(139, 0, 0, 1),
+                    0 0 35px rgba(220, 20, 60, 0.8),
+                    0 0 45px rgba(139, 0, 0, 0.6);
+            }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(139, 0, 0, 0.4),
+                0 0 15px rgba(220, 20, 60, 0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @media (max-width: 768px) {
+            .tagline {
+                font-size: 1.2rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tagline {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 30px, 0);
+            }
+            to {
+                opacity: 0.9;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        /* Game About Section */
+        .game-about {
+            padding: 80px 0;
+            background: rgba(15, 15, 35, 0.8);
+            position: relative;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-grid {
+                gap: 30px;
+            }
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 30px;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(139, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: listItemSlide 0.6s ease-out;
+        }
+
+        .features-list li:hover {
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(139, 0, 0, 0.4);
+            transform: translate3d(5px, 0, 0);
+            color: rgba(255, 255, 255, 0.9);
+            will-change: transform;
+        }
+
+        @keyframes listItemSlide {
+            from {
+                opacity: 0;
+                transform: translate3d(-20px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .features-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #DC143C;
+            font-size: 0.8rem;
+        }
+
+        .controls {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 0, 0, 0.4);
+        }
+
+        .controls h3 {
+            color: #DC143C;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(139, 0, 0, 0.3);
+        }
+
+        .control-key {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Game Screenshots Gallery */
+        .game-gallery {
+            padding: 80px 0;
+            text-align: center;
+            background: rgba(26, 26, 46, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .game-gallery {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-gallery {
+                padding: 40px 0;
+            }
+        }
+
+        .gallery-container {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.2) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                padding: 30px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-container {
+                padding: 20px;
+                border-radius: 10px;
+            }
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .screenshots-grid {
+                gap: 10px;
+                margin-top: 20px;
+            }
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            animation: screenshotFloat 4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .screenshot-item:hover {
+            transform: scale3d(1.05, 1.05, 1) translate3d(0, -5px, 0);
+            border-color: rgba(220, 20, 60, 0.8);
+            box-shadow: 
+                0 15px 35px rgba(139, 0, 0, 0.4),
+                0 0 25px rgba(220, 20, 60, 0.6);
+            will-change: transform;
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .screenshot-item:hover img {
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .screenshot-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(139, 0, 0, 0.3), rgba(220, 20, 60, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .screenshot-item:hover .screenshot-overlay {
+            opacity: 1;
+        }
+
+        @keyframes screenshotFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -3px, 0); }
+        }
+
+        /* Gameplay Video Section */
+        .gameplay-video {
+            padding: 80px 0;
+            background: rgba(26, 26, 46, 0.7);
+            text-align: center;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.4);
+            border: 3px solid #8B0000;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #1a0000, #330000);
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px solid #660000;
+        }
+
+        .video-placeholder h3 {
+            color: #DC143C;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .video-placeholder p {
+            color: #888;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .play-icon {
+            font-size: 4rem;
+            color: #DC143C;
+            margin-bottom: 20px;
+            animation: playPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes playPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* System Requirements Section */
+        .system-requirements {
+            padding: 80px 0;
+            background: rgba(15, 15, 35, 0.8);
+        }
+
+        .requirements-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .req-btn {
+            background: linear-gradient(135deg, #660000, #990000);
+            color: white;
+            border: 2px solid #ff0000;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .req-btn:hover {
+            background: linear-gradient(135deg, #990000, #cc0000);
+            transform: translate3d(0, -3px, 0);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+            will-change: transform;
+        }
+
+        .req-btn.active {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .requirement-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .requirement-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8B0000, #DC143C, #FF1744, #8B0000);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        .requirement-card:hover {
+            transform: translate3d(0, -5px, 0);
+            border-color: rgba(220, 20, 60, 0.6);
+            box-shadow: 
+                0 15px 35px rgba(139, 0, 0, 0.3),
+                0 0 20px rgba(139, 0, 0, 0.4);
+            will-change: transform;
+        }
+
+        .requirement-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .requirement-card h3 {
+            color: #DC143C;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .req-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .req-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            font-size: 1rem;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(139, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .req-list li:hover {
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(139, 0, 0, 0.4);
+            transform: translateX(5px);
+        }
+
+        .req-list li strong {
+            color: #DC143C;
+            text-shadow: 
+                0 0 5px rgba(220, 20, 60, 0.6);
+        }
+
+        /* Beta Download Section */
+        .beta-download {
+            padding: 100px 0;
+            text-align: center;
+            background: rgba(15, 15, 35, 0.9);
+            position: relative;
+            z-index: 100;
+            border-top: 3px solid rgba(255, 0, 0, 0.6);
+            border-bottom: 3px solid rgba(255, 0, 0, 0.6);
+        }
+
+        .beta-download::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 70%);
+            animation: sectionPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sectionPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.5),
+                0 0 20px rgba(139, 0, 0, 0.7),
+                0 0 30px rgba(220, 20, 60, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate, slideInFromLeft 1s ease-out;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8B0000, #DC143C, transparent);
+            border-radius: 2px;
+            animation: underlineGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 10px rgba(139, 0, 0, 0.4));
+            }
+            100% {
+                filter: brightness(1.2) drop-shadow(0 0 20px rgba(220, 20, 60, 0.7));
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes underlineGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(139, 0, 0, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 15px rgba(220, 20, 60, 0.9);
+            }
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.4),
+                0 0 10px rgba(139, 0, 0, 0.4),
+                0 0 15px rgba(220, 20, 60, 0.3);
+            animation: subtitleFade 1.5s ease-out 0.8s both;
+        }
+
+        @keyframes subtitleFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1001;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .download-buttons {
+                gap: 15px;
+                padding: 10px;
+            }
+        }
+
+        .download-buttons::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.2) 0%, transparent 70%);
+            border-radius: 20px;
+            animation: buttonContainerGlow 3s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes buttonContainerGlow {
+            0% {
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+            }
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF0000);
+            color: white;
+            padding: 25px 60px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 
+                0 15px 40px rgba(139, 0, 0, 0.8),
+                0 0 30px rgba(220, 20, 60, 0.7),
+                0 0 50px rgba(255, 0, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 1),
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(255, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            animation: buttonPulse 2s ease-in-out infinite, buttonGlow 3s ease-in-out infinite alternate;
+            z-index: 1000;
+            border: 2px solid rgba(255, 0, 0, 0.6);
+            transform: scale(1.1);
+            min-height: 44px;
+        }
+
+        @media (max-width: 768px) {
+            .download-btn {
+                padding: 20px 40px;
+                font-size: 1.4rem;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .download-btn {
+                padding: 18px 30px;
+                font-size: 1.2rem;
+                max-width: 280px;
+            }
+        }
+
+        .download-btn.windows {
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF0000) !important;
+        }
+
+        .download-btn.mac {
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF0000) !important;
+        }
+
+        .download-btn.linux {
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF0000) !important;
+        }
+
+        /* Fixed Download Button */
+        .fixed-download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #8B0000, #DC143C, #FF0000);
+            color: white;
+            padding: 20px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 
+                0 10px 30px rgba(139, 0, 0, 0.8),
+                0 0 20px rgba(220, 20, 60, 0.7),
+                0 0 40px rgba(255, 0, 0, 0.5),
+                inset 0 0 15px rgba(255, 255, 255, 0.1);
+            text-shadow: 
+                0 0 8px rgba(255, 255, 255, 1),
+                0 0 15px rgba(255, 255, 255, 0.8),
+                0 0 25px rgba(255, 0, 0, 0.6);
+            z-index: 9999;
+            border: 2px solid rgba(255, 0, 0, 0.6);
+            animation: fixedButtonPulse 2s ease-in-out infinite, fixedButtonGlow 3s ease-in-out infinite alternate;
+            overflow: hidden;
+            min-height: 44px;
+        }
+
+        @media (max-width: 768px) {
+            .fixed-download-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fixed-download-btn {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+                gap: 8px;
+            }
+        }
+
+        .fixed-download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .fixed-download-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 
+                0 20px 50px rgba(139, 0, 0, 1),
+                0 0 40px rgba(220, 20, 60, 0.9),
+                0 0 60px rgba(255, 0, 0, 0.7),
+                inset 0 0 25px rgba(255, 255, 255, 0.2);
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 1),
+                0 0 25px rgba(255, 255, 255, 0.9),
+                0 0 35px rgba(255, 0, 0, 0.8);
+        }
+
+        .fixed-download-btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes fixedButtonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 10px 30px rgba(139, 0, 0, 0.8),
+                    0 0 20px rgba(220, 20, 60, 0.7),
+                    0 0 40px rgba(255, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 
+                    0 15px 40px rgba(139, 0, 0, 1),
+                    0 0 30px rgba(220, 20, 60, 0.9),
+                    0 0 50px rgba(255, 0, 0, 0.7);
+            }
+        }
+
+        @keyframes fixedButtonGlow {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 10px rgba(139, 0, 0, 0.6));
+            }
+            100% {
+                filter: brightness(1.2) drop-shadow(0 0 20px rgba(220, 20, 60, 0.9));
+            }
+        }
+
+        .fixed-download-btn .icon {
+            font-size: 1.4rem;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 
+                0 25px 60px rgba(139, 0, 0, 0.9),
+                0 0 40px rgba(220, 20, 60, 0.8),
+                0 0 60px rgba(255, 0, 0, 0.7),
+                0 0 80px rgba(255, 255, 255, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 1),
+                0 0 25px rgba(255, 255, 255, 0.9),
+                0 0 35px rgba(255, 0, 0, 0.8),
+                0 0 45px rgba(220, 20, 60, 0.6);
+            border-color: rgba(255, 0, 0, 1);
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 15px 40px rgba(139, 0, 0, 0.8),
+                    0 0 30px rgba(220, 20, 60, 0.7),
+                    0 0 50px rgba(255, 0, 0, 0.5),
+                    inset 0 0 20px rgba(255, 255, 255, 0.1);
+                transform: scale(1.1);
+            }
+            50% {
+                box-shadow: 
+                    0 20px 50px rgba(139, 0, 0, 1),
+                    0 0 40px rgba(220, 20, 60, 0.9),
+                    0 0 70px rgba(255, 0, 0, 0.7),
+                    inset 0 0 25px rgba(255, 255, 255, 0.15);
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes buttonGlow {
+            0% {
+                filter: brightness(1) saturate(1);
+                text-shadow: 
+                    0 0 10px rgba(255, 255, 255, 1),
+                    0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 30px rgba(255, 0, 0, 0.6);
+            }
+            100% {
+                filter: brightness(1.3) saturate(1.2);
+                text-shadow: 
+                    0 0 15px rgba(255, 255, 255, 1),
+                    0 0 25px rgba(255, 255, 255, 0.9),
+                    0 0 35px rgba(255, 0, 0, 0.8),
+                    0 0 45px rgba(220, 20, 60, 0.6);
+            }
+        }
+
+        .file-info {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* CULT Online Section */
+        .cult-online {
+            padding: 80px 0;
+            background: rgba(26, 26, 46, 0.7);
+        }
+
+        .online-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .online-features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .online-features {
+                gap: 15px;
+                margin-top: 20px;
+            }
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .feature-card {
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feature-card {
+                padding: 25px 15px;
+                border-radius: 12px;
+            }
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8B0000, #DC143C, #FF1744, #8B0000);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(220, 20, 60, 0.6);
+            box-shadow: 
+                0 15px 35px rgba(139, 0, 0, 0.3),
+                0 0 20px rgba(139, 0, 0, 0.4),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.7;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .feature-icon {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feature-icon {
+                font-size: 2rem;
+                margin-bottom: 12px;
+            }
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            z-index: 10;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            text-align: center;
+            background: rgba(15, 15, 35, 0.9);
+        }
+
+        .pricing-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-card {
+                max-width: 350px;
+                padding: 30px;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pricing-card {
+                max-width: 300px;
+                padding: 25px 20px;
+                border-radius: 15px;
+            }
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff4757, #ff6b7a);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .price-container {
+            margin: 30px 0;
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #666;
+            margin-left: 15px;
+        }
+
+        .limited-offer {
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .features-checklist {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .features-checklist li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .features-checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #000;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 255, 136, 0.4),
+                0 0 20px rgba(0, 255, 136, 0.3);
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.8),
+                0 0 10px rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+            animation: buyButtonGlow 2.5s ease-in-out infinite;
+        }
+
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 
+                0 15px 40px rgba(0, 255, 136, 0.4),
+                0 0 25px rgba(0, 255, 136, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.2);
+            text-shadow: 
+                0 0 8px rgba(255, 255, 255, 0.9),
+                0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .buy-btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes buyButtonGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 10px 30px rgba(0, 255, 136, 0.4),
+                    0 0 20px rgba(0, 255, 136, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 15px 40px rgba(0, 255, 136, 0.6),
+                    0 0 30px rgba(0, 255, 136, 0.5);
+            }
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .payment-icon {
+            width: 60px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: paymentFloat 3s ease-in-out infinite;
+        }
+
+        .payment-icon:nth-child(1) {
+            background: linear-gradient(135deg, #003087, #009cde);
+            color: white;
+            animation-delay: 0s;
+        }
+
+        .payment-icon:nth-child(1)::after {
+            content: 'PayPal';
+            font-size: 0.7rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .payment-icon:nth-child(2) {
+            background: linear-gradient(135deg, #1a1f71, #1a1f71);
+            color: white;
+            animation-delay: 0.5s;
+        }
+
+        .payment-icon:nth-child(2)::after {
+            content: 'VISA';
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .payment-icon:nth-child(3) {
+            background: linear-gradient(135deg, #eb001b, #ff5f00);
+            color: white;
+            animation-delay: 1s;
+        }
+
+        .payment-icon:nth-child(3)::after {
+            content: 'MC';
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .payment-icon:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 
+                0 8px 20px rgba(255, 255, 255, 0.15),
+                0 0 15px rgba(139, 0, 0, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .payment-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .payment-icon:hover::before {
+            left: 100%;
+        }
+
+        @keyframes paymentFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Statistics Section */
+        .statistics {
+            padding: 80px 0;
+            background: rgba(26, 26, 46, 0.7);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 40px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: statFloat 4s ease-in-out infinite;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8B0000, #DC143C, #FF1744, #8B0000);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderRotate 4s linear infinite;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: transparent;
+            box-shadow: 
+                0 20px 40px rgba(139, 0, 0, 0.4),
+                0 0 30px rgba(220, 20, 60, 0.5);
+        }
+
+        .stat-item:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes statFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.5),
+                0 0 20px rgba(139, 0, 0, 0.5),
+                0 0 30px rgba(220, 20, 60, 0.4);
+            animation: numberPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes numberPulse {
+            0% {
+                filter: brightness(1) drop-shadow(0 0 10px rgba(139, 0, 0, 0.4));
+            }
+            100% {
+                filter: brightness(1.3) drop-shadow(0 0 20px rgba(220, 20, 60, 0.7));
+            }
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4),
+                0 0 6px rgba(139, 0, 0, 0.3);
+        }
+
+        /* Player Reviews */
+        .reviews {
+            padding: 80px 0;
+            background: rgba(15, 15, 35, 0.9);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: reviewFloat 5s ease-in-out infinite;
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8B0000, #DC143C, #FF1744, #8B0000);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: borderRotate 6s linear infinite;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: transparent;
+            box-shadow: 
+                0 15px 35px rgba(139, 0, 0, 0.4),
+                0 0 25px rgba(220, 20, 60, 0.5);
+        }
+
+        .review-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes reviewFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: #DC143C;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            opacity: 0.9;
+            line-height: 1.6;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.3),
+                0 0 6px rgba(139, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(26, 0, 0, 0.9) 100%);
+            padding: 60px 0 20px;
+            border-top: 2px solid #8B0000;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(220, 20, 60, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            color: #DC143C;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.5),
+                0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-link {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+        .social-link:hover {
+            color: #DC143C;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(220, 20, 60, 0.8);
+            transform: translateX(5px);
+        }
+
+        .footer-links,
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li,
+        .contact-info li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-links a:hover {
+            color: #DC143C;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(220, 20, 60, 0.8);
+            transform: translateX(5px);
+        }
+
+        .contact-info li {
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info li:hover {
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.6),
+                0 0 10px rgba(139, 0, 0, 0.4);
+            transform: translateX(5px);
+        }
+
+        .footer-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-stat {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2) 0%, rgba(220, 20, 60, 0.15) 100%);
+            border-radius: 10px;
+            border: 1px solid rgba(139, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .footer-stat:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 5px 15px rgba(139, 0, 0, 0.3),
+                0 0 10px rgba(220, 20, 60, 0.4);
+        }
+
+        .footer-stat .stat-number {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #DC143C;
+            text-shadow: 
+                0 0 5px rgba(220, 20, 60, 0.6);
+        }
+
+        .footer-stat .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(139, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-warning {
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 
+                0 0 5px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes footerGlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+                letter-spacing: 4px;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .online-features {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .download-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .social-links {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .footer-stats {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-stats {
+                flex-direction: column;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Glow Effects */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(220, 20, 60, 0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <div class="nav-container">
+            <div class="nav-logo">DEPPART</div>
+            <button class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero" onclick="closeMobileMenu()">Home</a>
+            <a href="#about" onclick="closeMobileMenu()">About</a>
+            <a href="#screenshots" onclick="closeMobileMenu()">Screenshots</a>
+            <a href="#download" onclick="closeMobileMenu()">Download</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="logo glow">DEPPART</h1>
+                <p class="tagline">The most terrifying survival horror experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game About Section -->
+    <section class="game-about">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h2 class="section-title">👻 About DEPPART</h2>
+                    <p>Experience the most terrifying survival horror! With DEPPART, try to survive in the dark world and escape from horrifying creatures.</p>
+                    
+                    <ul class="features-list">
+                        <li><i class="fas fa-flashlight" style="color: #DC143C; margin-right: 8px;"></i> Atmospheric horror experience</li>
+                        <li><i class="fas fa-video" style="color: #DC143C; margin-right: 8px;"></i> Realistic bodycam perspective</li>
+                         <li><i class="fas fa-volume-up" style="color: #DC143C; margin-right: 8px;"></i> Immersive sound design</li>
+                        <li><i class="fas fa-brain" style="color: #DC143C; margin-right: 8px;"></i> Psychological horror elements</li>
+                         <li><i class="fas fa-skull-crossbones" style="color: #DC143C; margin-right: 8px;"></i> Survival mechanics</li>
+                        <li><i class="fas fa-users" style="color: #DC143C; margin-right: 8px;"></i> Multiplayer horror mode</li>
+                    </ul>
+                </div>
+                <div class="controls">
+                    <h3>🔦 Horror Game Controls</h3>
+                    <div class="control-item">
+                        <span class="control-key">WASD</span>
+                        <span>Movement</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">F</span>
+                        <span>Flashlight</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">SHIFT</span>
+                        <span>Walk Quietly</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">E</span>
+                        <span>Interact</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">TAB</span>
+                        <span>Inventory</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-key">ESC</span>
+                        <span>Menu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Screenshots Gallery -->
+    <section class="game-gallery">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-skull" style="color: #DC143C; margin-right: 10px;"></i> In-Game Screenshots</h2>
+            <p class="section-subtitle">Moments from DEPPART's horror-filled scenes</p>
+            <div class="gallery-container">
+                <div class="screenshots-grid">
+                    <div class="screenshot-item">
+                        <img src="ss1.png" alt="DEPPART Horror Screenshot 1">
+                        <div class="screenshot-overlay">
+                            👻 Dark Corridor
+                        </div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="ss2.png" alt="DEPPART Horror Screenshot 2">
+                        <div class="screenshot-overlay">
+                            🔦 Bodycam View
+                        </div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="ss3.png" alt="DEPPART Horror Screenshot 3">
+                        <div class="screenshot-overlay">
+                            <i class="fas fa-skull-crossbones" style="color: #DC143C; margin-right: 8px;"></i> Survival Mode
+                        </div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="ss4.png" alt="DEPPART Horror Screenshot 4">
+                        <div class="screenshot-overlay">
+                            🌙 Night Scene
+                        </div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="ss5.png" alt="DEPPART Horror Screenshot 5">
+                        <div class="screenshot-overlay">
+                            👥 Multiplayer
+                        </div>
+                    </div>
+                    <div class="screenshot-item">
+                        <img src="ss6.png" alt="DEPPART Horror Screenshot 6">
+                        <div class="screenshot-overlay">
+                            🎧 Atmospheric Sound
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beta Download Section -->
+    <section class="beta-download">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-skull" style="color: #DC143C; margin-right: 10px;"></i> Download Horror Beta!</h2>
+            <p class="section-subtitle">Download DEPPART's horror-filled beta version and step into the darkness!</p>
+            <div class="download-buttons">
+                <a href="https://www.dropbox.com/scl/fi/jqftciuxanra7r4at6ns7/DeppartSetup.exe?rlkey=8ik2x59xkvzstnv3dhwbdcwbi&st=5v2cy42p&dl=1" class="download-btn windows horror-button-effect"><i class="material-icons" style="color: #DC143C; margin-right: 8px; vertical-align: middle;">download</i> Download Windows Horror</a>
+            </div>
+            <p class="file-info">Size: 243 MB | Version: 0.8.6 | Last Update: January 2025 | Windows Only</p>
+        </div>
+    </section>
+
+    <!-- CULT Online Section -->
+    <section class="cult-online">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-skull" style="color: #DC143C; margin-right: 10px;"></i> DEPPART Horror</h2>
+            <p class="section-subtitle">Unlimited Horror Experience</p>
+            <div class="online-features">
+                <div class="feature-card">
+                    <div class="premium-badge">PREMIUM</div>
+                    <div class="feature-icon">👻</div>
+                    <h3>Horror Atmosphere</h3>
+                    <p>Experience tension-filled moments in dark environments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔦</div>
+                    <h3>Bodycam View</h3>
+                    <p>Full immersion with realistic camera angle</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>3D Sound System</h3>
+                    <p>Hear every sound, feel the danger</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-skull" style="color: #DC143C; margin-right: 10px;"></i> Pricing</h2>
+            <div class="pricing-card">
+                <div class="discount-badge">PREMIUM ONLY!</div>
+                <h3>DEPPART Horror Edition</h3>
+                <div class="price-container">
+                    <span class="current-price">$1999</span>
+                    <span class="old-price">$2999</span>
+                </div>
+                <p class="limited-offer">Exclusive Horror Experience</p>
+                <ul class="features-checklist">
+                    <li>All horror levels</li>
+                    <li>Multiplayer horror mode</li>
+                    <li>Special horror costumes</li>
+                    <li>Survival challenge mode</li>
+                    <li>Priority horror support</li>
+                    <li>Lifetime horror updates</li>
+                </ul>
+                <button class="buy-btn">JOIN THE HORROR</button>
+                <div class="payment-icons">
+                    <div class="payment-icon"></div>
+                    <div class="payment-icon"></div>
+                    <div class="payment-icon"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <h2 class="section-title">Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Players</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8 ⭐</div>
+                    <div class="stat-label">User Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Online Server</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gameplay Video -->
+    <section class="gameplay-video">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-gamepad" style="color: #DC143C; margin-right: 10px;"></i> Gameplay Video</h2>
+            <p class="section-subtitle">Experience the horror before you play</p>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <div class="play-icon"><i class="fas fa-play" style="color: #DC143C; font-size: 4rem;"></i></div>
+                    <h3>Gameplay Video Coming Soon</h3>
+                    <p>Get ready to witness the most terrifying survival horror experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Requirements -->
+    <section class="system-requirements">
+        <div class="container">
+            <h2 class="section-title">💻 System Requirements</h2>
+            <div class="requirements-buttons">
+                <button class="req-btn" onclick="showRequirements('minimum')"><i class="fas fa-fire" style="margin-right: 8px;"></i> Minimum Requirements</button>
+            <button class="req-btn" onclick="showRequirements('recommended')"><i class="fas fa-bolt" style="margin-right: 8px;"></i> Recommended Requirements</button>
+            </div>
+            <div class="requirements-grid">
+                <div class="requirement-card" id="minimum-req" style="display: block;">
+                    <h3><i class="fas fa-fire" style="color: #DC143C; margin-right: 8px;"></i> Minimum Requirements</h3>
+                    <ul class="req-list">
+                        <li><strong>Operating System:</strong> Windows 10 64-bit</li>
+                        <li><strong>Processor:</strong> Intel i5-8400 / AMD Ryzen 5 2600</li>
+                        <li><strong>Memory:</strong> 8 GB RAM</li>
+                        <li><strong>Graphics:</strong> GTX 1060 6GB / RX 580 8GB</li>
+                        <li><strong>DirectX:</strong> Version 12</li>
+                        <li><strong>Storage:</strong> 25 GB available space</li>
+                        <li><strong>Sound Card:</strong> DirectX compatible</li>
+                    </ul>
+                </div>
+                <div class="requirement-card" id="recommended-req" style="display: none;">
+                    <h3><i class="fas fa-bolt" style="color: #DC143C; margin-right: 8px;"></i> Recommended Requirements</h3>
+                    <ul class="req-list">
+                        <li><strong>Operating System:</strong> Windows 11 64-bit</li>
+                        <li><strong>Processor:</strong> Intel i7-10700K / AMD Ryzen 7 3700X</li>
+                        <li><strong>Memory:</strong> 16 GB RAM</li>
+                        <li><strong>Graphics:</strong> RTX 3070 / RX 6700 XT</li>
+                        <li><strong>DirectX:</strong> Version 12</li>
+                        <li><strong>Storage:</strong> 25 GB SSD space</li>
+                        <li><strong>Sound Card:</strong> 7.1 Surround supported</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Reviews -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-users" style="color: #DC143C; margin-right: 10px;"></i> Player Reviews</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">HorrorFan123</span>
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="review-text">"Really terrifying! The bodycam perspective is so realistic, I couldn't sleep at night. Survival mode is addictive."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">ScaredGamer</span>
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="review-text">"Playing with friends in horror mode. Sound design is perfect, you hear every sound! Atmosphere is amazing!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">NightmarePlayer</span>
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="review-text">"Best horror game ever! Graphics are stunning, atmosphere is like a real horror movie. Definitely recommend!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">DarkSurvivor</span>
+                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="review-text">"Survival mechanics are great! Different horror awaits around every corner. Multiplayer mode is so much fun!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-skull" style="color: #DC143C; margin-right: 8px;"></i> DEPPART</h3>
+                    <p>The most terrifying survival horror experience</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-bullseye" style="color: #DC143C; margin-right: 8px;"></i> Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Game</a></li>
+                        <li><a href="#">Download</a></li>
+                        <li><a href="#">System Requirements</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-envelope" style="color: #DC143C; margin-right: 8px;"></i> Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope" style="color: #DC143C; margin-right: 8px;"></i> info@deppart.online</li>
+                        <li><i class="fas fa-gamepad" style="color: #DC143C; margin-right: 8px;"></i> support@deppart.online</li>
+                        <li><i class="fas fa-globe" style="color: #DC143C; margin-right: 8px;"></i> Windows Platform Only</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>📊 Statistics</h4>
+                    <div class="footer-stats">
+                        <div class="footer-stat">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Active Players</span>
+                        </div>
+                        <div class="footer-stat">
+                            <span class="stat-number">4.8⭐</span>
+                            <span class="stat-label">Average Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DEPPART.ONLINE - All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p class="footer-warning"><i class="fas fa-exclamation-triangle" style="color: #DC143C; margin-right: 8px;"></i> This game contains 18+ age restriction. Horror content included.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Download Button -->
+    <a href="#" class="fixed-download-btn horror-button-effect">
+        <span class="icon"><i class="material-icons" style="color: white;">download</i></span>
+        <span>DOWNLOAD</span>
+    </a>
+
+    <!-- Horror Audio Effects - Web Audio API Implementation -->
+    <!-- No external audio files needed - using programmatic sound generation -->
+
+    <!-- Horror Visual Effects -->
+    <div class="horror-effects">
+        <!-- Blood Drops -->
+        <div class="blood-drop" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="blood-drop" style="left: 25%; animation-delay: 2s;"></div>
+        <div class="blood-drop" style="left: 40%; animation-delay: 4s;"></div>
+        <div class="blood-drop" style="left: 60%; animation-delay: 1s;"></div>
+        <div class="blood-drop" style="left: 75%; animation-delay: 3s;"></div>
+        <div class="blood-drop" style="left: 90%; animation-delay: 5s;"></div>
+        
+        <!-- Spider Webs -->
+        <div class="spider-web web-left"></div>
+        <div class="spider-web web-right"></div>
+        
+        <!-- Shadow Hands -->
+        <div class="shadow-hand hand-left"></div>
+        <div class="shadow-hand hand-right"></div>
+        
+        <!-- Glitch Overlay -->
+        <div class="glitch-overlay"></div>
+        
+        <!-- Cursor Shadow -->
+        <div class="cursor-shadow"></div>
+    </div>
+
+    <style>
+        /* Horror Effects Styles */
+        .horror-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Blood Drops */
+        .blood-drop {
+            position: absolute;
+            top: -20px;
+            width: 8px;
+            height: 20px;
+            background: linear-gradient(to bottom, #8B0000, #DC143C, #8B0000);
+            border-radius: 0 0 50% 50%;
+            animation: bloodDrop 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes bloodDrop {
+            0% {
+                top: -20px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+
+        /* Spider Webs */
+        .spider-web {
+            position: absolute;
+            top: 0;
+            width: 150px;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 200"><path d="M75 0 L150 50 L100 100 L150 150 L75 200 L0 150 L50 100 L0 50 Z" fill="none" stroke="%23666" stroke-width="1" opacity="0.3"/><circle cx="75" cy="100" r="3" fill="%23333"/></svg>') no-repeat;
+            background-size: contain;
+            animation: webSway 4s ease-in-out infinite;
+        }
+
+        .web-left {
+            left: 0;
+            transform-origin: top left;
+        }
+
+        .web-right {
+            right: 0;
+            transform-origin: top right;
+            transform: scaleX(-1);
+        }
+
+        @keyframes webSway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Shadow Hands */
+        .shadow-hand {
+            position: absolute;
+            top: 50%;
+            width: 80px;
+            height: 120px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, transparent 70%);
+            border-radius: 40px 40px 20px 20px;
+            animation: handReach 8s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .hand-left {
+            left: -60px;
+            transform-origin: right center;
+        }
+
+        .hand-right {
+            right: -60px;
+            transform-origin: left center;
+            transform: scaleX(-1);
+        }
+
+        @keyframes handReach {
+            0%, 90%, 100% {
+                opacity: 0;
+                transform: translateX(0);
+            }
+            5%, 85% {
+                opacity: 0.7;
+                transform: translateX(40px);
+            }
+        }
+
+        /* Glitch Overlay */
+        .glitch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,0,0,0.1) 50%, transparent 100%);
+            animation: glitchFlash 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes glitchFlash {
+            0%, 98%, 100% { opacity: 0; }
+            99% { opacity: 1; }
+        }
+
+        /* Cursor Shadow */
+        .cursor-shadow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(139,0,0,0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: all 0.1s ease;
+            opacity: 0;
+        }
+
+        /* Optimized Screen Shake Animation */
+        @keyframes screenShake {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            25% { transform: translate3d(-2px, -1px, 0); }
+            50% { transform: translate3d(2px, 1px, 0); }
+            75% { transform: translate3d(-1px, 2px, 0); }
+        }
+        
+        /* Optimized Vibration Effect */
+        @keyframes intensiveVibration {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            20% { transform: translate3d(-2px, -2px, 0); }
+            40% { transform: translate3d(2px, 2px, 0); }
+            60% { transform: translate3d(-1px, 1px, 0); }
+            80% { transform: translate3d(1px, -1px, 0); }
+        }
+
+        /* Enhanced Red Flash Effect */
+        @keyframes redFlash {
+            0%, 100% { 
+                background-color: transparent;
+                box-shadow: none;
+            }
+            25% { 
+                background-color: rgba(255, 0, 0, 0.2);
+                box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            }
+            50% { 
+                background-color: rgba(255, 0, 0, 0.3);
+                box-shadow: 0 0 100px rgba(255, 0, 0, 0.8);
+            }
+            75% { 
+                background-color: rgba(255, 0, 0, 0.2);
+                box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            }
+        }
+        
+        /* Pulsing Red Glow Effect */
+        @keyframes pulsingGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 0, 0, 0.8), 0 0 100px rgba(139, 0, 0, 0.6);
+            }
+        }
+
+        /* Enhanced Text Glitch Effect */
+        .glitch-text {
+            animation: textGlitch 0.5s ease-in-out;
+        }
+
+        @keyframes textGlitch {
+            0% { 
+                transform: translate3d(0, 0, 0);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+            25% { 
+                transform: translate3d(-2px, 2px, 0);
+                text-shadow: 1px 0 0 rgba(255, 0, 0, 0.8), -1px 0 0 rgba(0, 255, 255, 0.8);
+            }
+            50% { 
+                transform: translate3d(2px, -2px, 0);
+                text-shadow: -1px 0 0 rgba(255, 0, 0, 0.8), 1px 0 0 rgba(0, 255, 255, 0.8);
+            }
+            75% { 
+                transform: translate3d(-1px, -1px, 0);
+                text-shadow: 0.5px 0 0 rgba(255, 0, 0, 0.8), -0.5px 0 0 rgba(0, 255, 255, 0.8);
+            }
+            100% { 
+                transform: translate3d(0, 0, 0);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+        }
+        
+        /* Dramatic Screen Flash */
+        @keyframes dramaticFlash {
+            0%, 100% {
+                background: transparent;
+                box-shadow: none;
+            }
+            50% {
+                background: radial-gradient(circle, rgba(255, 0, 0, 0.4) 0%, rgba(139, 0, 0, 0.2) 50%, transparent 100%);
+                box-shadow: inset 0 0 100px rgba(255, 0, 0, 0.5);
+            }
+        }
+
+        /* Enhanced Hover Horror Effects */
+        .horror-hover:hover {
+            animation: redFlash 0.5s ease-in-out, intensiveVibration 0.3s ease-in-out;
+            transform: scale(1.05);
+            filter: brightness(1.2) contrast(1.3) saturate(1.5);
+        }
+        
+        /* Dramatic Button Effects */
+        .horror-button-effect {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .horror-button-effect:hover {
+            animation: pulsingGlow 1s ease-in-out infinite;
+            transform: scale(1.1) translateY(-5px);
+            filter: brightness(1.3) drop-shadow(0 10px 20px rgba(255, 0, 0, 0.5));
+        }
+        
+        .horror-button-effect:active {
+            animation: intensiveVibration 0.2s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        /* Blood Splatter Effect */
+        .blood-splatter {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #8B0000 0%, #DC143C 50%, transparent 100%);
+            border-radius: 50%;
+            animation: splatterFade 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes splatterFade {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10001;
+            border-bottom: 2px solid rgba(139, 0, 0, 0.6);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav {
+                display: block;
+            }
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #DC143C;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.8);
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 44px;
+            min-width: 44px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #DC143C;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(15px);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid rgba(139, 0, 0, 0.6);
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 20px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(139, 0, 0, 0.2);
+            color: #DC143C;
+            padding-left: 30px;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* Adjust hero section for mobile nav */
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 80px;
+            }
+        }
+
+        /* Reduce motion for accessibility and performance */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Mobile performance optimizations */
+        @media (max-width: 768px) {
+            /* Disable heavy horror effects on mobile */
+            .horror-hover {
+                animation: none !important;
+            }
+            
+            /* Simplify animations for mobile */
+            @keyframes logoFloat {
+                0%, 100% { transform: translate3d(0, 0, 0); }
+                50% { transform: translate3d(0, -5px, 0); }
+            }
+            
+            @keyframes neonPulse {
+                0%, 100% { text-shadow: 0 0 5px rgba(220, 20, 60, 0.8); }
+                50% { text-shadow: 0 0 10px rgba(220, 20, 60, 1); }
+            }
+            
+            @keyframes fadeInUp {
+                from { 
+                    opacity: 0; 
+                    transform: translate3d(0, 20px, 0); 
+                }
+                to { 
+                    opacity: 1; 
+                    transform: translate3d(0, 0, 0); 
+                }
+            }
+            
+            /* Disable intensive effects on mobile */
+            .blood-splatter,
+            .glitch-text {
+                display: none !important;
+            }
+            
+            /* Reduce shadow complexity */
+            .glow {
+                text-shadow: 0 0 10px rgba(220, 20, 60, 0.8) !important;
+            }
+            
+            /* Optimize button hover effects for touch */
+            .download-btn:hover,
+            .buy-btn:hover {
+                transform: scale(1.02) !important;
+                transition: transform 0.2s ease !important;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            /* Remove hover effects on touch devices */
+            .screenshot-item:hover,
+            .feature-card:hover,
+            .requirement-card:hover {
+                transform: none !important;
+            }
+            
+            /* Simplify touch interactions */
+            .download-btn:active,
+            .buy-btn:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+        }
+    </style>
+
+    <script>
+        function showRequirements(type) {
+            // Hide all requirement cards
+            document.getElementById('minimum-req').style.display = 'none';
+            document.getElementById('recommended-req').style.display = 'none';
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.req-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected requirement card and activate button
+            if (type === 'minimum') {
+                document.getElementById('minimum-req').style.display = 'block';
+                buttons[0].classList.add('active');
+            } else if (type === 'recommended') {
+                document.getElementById('recommended-req').style.display = 'block';
+                buttons[1].classList.add('active');
+            }
+        }
+        
+        // Horror Effects JavaScript with Web Audio API
+        let audioContext;
+        let isAudioEnabled = false;
+        let isMobile = false;
+        
+        // Check if device is mobile
+        function isMobileDevice() {
+            return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.req-btn').classList.add('active');
+            isMobile = isMobileDevice();
+            
+            // Initialize horror effects
+            initHorrorEffects();
+        });
+        
+        // Update mobile status on resize
+        window.addEventListener('resize', function() {
+            isMobile = isMobileDevice();
+        });
+        
+        function initHorrorEffects() {
+            // Initialize Web Audio API
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Web Audio API not supported');
+            }
+            
+            // Enable audio on first user interaction
+            document.addEventListener('click', enableAudio, { once: true });
+            document.addEventListener('keydown', enableAudio, { once: true });
+            
+            // Cursor shadow effect
+            const cursorShadow = document.querySelector('.cursor-shadow');
+            document.addEventListener('mousemove', function(e) {
+                cursorShadow.style.left = (e.clientX - 10) + 'px';
+                cursorShadow.style.top = (e.clientY - 10) + 'px';
+                cursorShadow.style.opacity = '1';
+            });
+            
+            // Reduced frequency for better performance - disable on mobile
+            if (!isMobile) {
+                setInterval(randomScreenShake, 45000); // Every 45 seconds
+                setInterval(randomRedFlash, 60000); // Every 60 seconds
+                setInterval(randomDramaticFlash, 80000); // Every 80 seconds
+            }
+            
+            // Add horror hover effects to buttons - simplified for mobile
+            const buttons = document.querySelectorAll('button, .buy-btn, .download-btn, .horror-button-effect');
+            buttons.forEach(btn => {
+                if (!isMobile) {
+                    btn.classList.add('horror-hover');
+                    btn.addEventListener('mouseenter', function(e) {
+                        playScareSound();
+                        this.style.animation = 'intensiveVibration 0.3s ease-in-out';
+                        setTimeout(() => {
+                            this.style.animation = '';
+                        }, 300);
+                    });
+                }
+                btn.addEventListener('click', function(e) {
+                    if (!isMobile) {
+                        createBloodSplatter(e);
+                        randomDramaticFlash();
+                        this.style.animation = 'screenShake 0.2s ease-in-out, pulsingGlow 0.5s ease-in-out';
+                        setTimeout(() => {
+                            this.style.animation = '';
+                        }, 500);
+                    } else {
+                        // Simple touch feedback for mobile
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 150);
+                    }
+                });
+            });
+            
+            // Text glitch effect on titles and enhanced elements - disabled on mobile
+            if (!isMobile) {
+                const titles = document.querySelectorAll('h1, h2, .logo, .section-title, .hero-title');
+                titles.forEach(title => {
+                    title.addEventListener('mouseenter', function() {
+                        this.classList.add('glitch-text');
+                        this.style.animation = 'textGlitch 0.8s ease-in-out, intensiveVibration 0.3s ease-in-out';
+                        setTimeout(() => {
+                            this.classList.remove('glitch-text');
+                            this.style.animation = '';
+                        }, 800);
+                    });
+                });
+            }
+            
+            // Scroll horror effects - reduced frequency on mobile
+            let scrollTimeout;
+            window.addEventListener('scroll', function() {
+                if (!isMobile && isAudioEnabled && Math.random() < 0.05) { // Reduced chance for mobile
+                    playScareSound();
+                }
+                
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    if (!isMobile && Math.random() < 0.15) { // Reduced chance for mobile
+                        randomRedFlash();
+                    }
+                }, isMobile ? 2000 : 1000); // Longer timeout on mobile
+            });
+        }
+        
+        function enableAudio() {
+            if (!isAudioEnabled && audioContext) {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                isAudioEnabled = true;
+                // Start ambient horror sound
+                playAmbientHorror();
+            }
+        }
+        
+        function playScareSound() {
+            if (isAudioEnabled && audioContext) {
+                // Generate a horror impact sound using Web Audio API
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Horror impact sound parameters
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(80, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(20, audioContext.currentTime + 0.3);
+                
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(200, audioContext.currentTime);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            }
+        }
+        
+        function playAmbientHorror() {
+            if (isAudioEnabled && audioContext) {
+                // Generate ambient horror sound
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                const filter = audioContext.createBiquadFilter();
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(40, audioContext.currentTime);
+                
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(100, audioContext.currentTime);
+                
+                gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+                
+                oscillator.start(audioContext.currentTime);
+                
+                // Restart ambient sound every 10 seconds
+                setTimeout(() => {
+                    oscillator.stop();
+                    if (isAudioEnabled) {
+                        setTimeout(playAmbientHorror, 2000);
+                    }
+                }, 8000);
+            }
+        }
+        
+        function randomScreenShake() {
+            document.body.style.animation = 'screenShake 0.6s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 600);
+        }
+        
+        function randomIntensiveVibration() {
+            document.body.style.animation = 'intensiveVibration 1s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 1000);
+        }
+        
+        function randomDramaticFlash() {
+            const flash = document.createElement('div');
+            flash.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle, rgba(255,0,0,0.4) 0%, rgba(139,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+                pointer-events: none;
+                z-index: 10000;
+                animation: dramaticFlash 0.8s ease-in-out;
+            `;
+            document.body.appendChild(flash);
+            setTimeout(() => {
+                if (document.body.contains(flash)) {
+                    document.body.removeChild(flash);
+                }
+            }, 800);
+        }
+        
+        function randomRedFlash() {
+            const flash = document.createElement('div');
+            flash.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(255, 0, 0, 0.3);
+                box-shadow: inset 0 0 100px rgba(255, 0, 0, 0.5);
+                pointer-events: none;
+                z-index: 10000;
+                animation: redFlash 0.4s ease-in-out;
+            `;
+            document.body.appendChild(flash);
+            setTimeout(() => {
+                if (document.body.contains(flash)) {
+                    document.body.removeChild(flash);
+                }
+            }, 400);
+        }
+        
+        function createBloodSplatter(e) {
+            const splatter = document.createElement('div');
+            splatter.className = 'blood-splatter';
+            splatter.style.left = (e.clientX - 15) + 'px';
+            splatter.style.top = (e.clientY - 15) + 'px';
+            splatter.style.position = 'fixed';
+            splatter.style.zIndex = '9998';
+            document.body.appendChild(splatter);
+            
+            setTimeout(() => {
+                if (document.body.contains(splatter)) {
+                    document.body.removeChild(splatter);
+                }
+            }, 2000);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.querySelector('.mobile-nav');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileNav && !mobileNav.contains(event.target) && mobileMenu && mobileMenu.classList.contains('active')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close mobile menu on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
